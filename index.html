@@ -1,0 +1,938 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 | Manmeet.K</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: white;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(
+        ellipse at bottom,
+        #30210b,
+        #100d08 40%,
+        #030303 85%
+    );
+    min-height: 100vh;
+    text-align: center;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.screen {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 20px;
+    animation: fadeIn 1.4s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.subtitle {
+    color: #cbb477;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: clamp(35px, 8vw, 70px);
+    color: #ffe7a0;
+    margin: 5px 0;
+    text-shadow: 0 0 20px #d4af3740;
+}
+
+.year {
+    font-family: Georgia, serif;
+    font-size: clamp(100px, 25vw, 190px);
+    font-weight: bold;
+    background: linear-gradient(
+        135deg,
+        #fff8d5,
+        #e9c45c,
+        #ac781c,
+        #ffe9a3
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 15px #d4af3733);
+    line-height: 1.15;
+}
+
+.gold-line {
+    width: 180px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d4af37,
+        transparent
+    );
+    margin: 20px auto;
+}
+
+.card {
+    width: 100%;
+    max-width: 430px;
+    padding: 30px;
+    margin: 20px 0;
+    border: 1px solid #b79545;
+    border-radius: 24px;
+    background: linear-gradient(
+        145deg,
+        #201a12e8,
+        #0b0b0be8
+    );
+    box-shadow: 0 10px 45px #0008;
+    backdrop-filter: blur(12px);
+}
+
+.card h2 {
+    font-family: Georgia, serif;
+    color: #ffe4a0;
+    font-weight: normal;
+}
+
+.card p {
+    color: #c7bda8;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    margin: 12px 0;
+    border: 1px solid #8c743b;
+    border-radius: 12px;
+    background: #ffffff06;
+    color: white;
+    font-size: 17px;
+    text-align: center;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #ffe4a0;
+    box-shadow: 0 0 15px #d4af3725;
+}
+
+button {
+    padding: 15px 25px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(
+        135deg,
+        #fff0b3,
+        #d4af37,
+        #b88a23
+    );
+    color: #171005;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px #d4af3740;
+}
+
+.main-button {
+    width: 100%;
+}
+
+.secondary-button {
+    background: transparent;
+    border: 1px solid #b79545;
+    color: #e8ca80;
+}
+
+.name {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: clamp(30px, 7vw, 58px);
+    color: #fff0bc;
+    text-shadow: 0 0 15px #d4af3755;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    margin: 12px 0;
+    animation: nameReveal 1.8s ease;
+}
+
+.message {
+    max-width: 550px;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    line-height: 1.9;
+    color: #e6dcc6;
+    animation: fadeIn 2.5s ease;
+}
+
+.signature {
+    font-family: cursive;
+    font-style: italic;
+    color: #e8c76b;
+    font-size: 25px;
+    margin-top: 20px;
+}
+
+.signature small {
+    font-family: Arial, sans-serif;
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #b7a47b;
+}
+
+.footer {
+    font-size: 11px;
+    color: #8e8061;
+    margin-top: 25px;
+    letter-spacing: 1px;
+}
+
+.admin-link {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    font-size: 12px;
+    color: #bda36a;
+    text-decoration: none;
+    z-index: 10;
+}
+
+.dashboard {
+    max-width: 800px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 13px 8px;
+    border-bottom: 1px solid #ffffff15;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+th {
+    color: #e8c76b;
+}
+
+.delete {
+    background: #8b2525;
+    color: white;
+}
+
+#error {
+    color: #ff7777;
+}
+
+a {
+    color: #d4af37;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes nameReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<a href="?admin" class="admin-link">🔒 Admin</a>
+
+
+<!-- FIRST SCREEN -->
+
+<section class="screen" id="welcome">
+
+    <p class="subtitle">
+        A SPECIAL SURPRISE FOR YOU
+    </p>
+
+    <h1>Welcome to</h1>
+
+    <div class="year">2027</div>
+
+    <div class="gold-line"></div>
+
+    <div class="card">
+
+        <h2>A Special Wish For You</h2>
+
+        <p>
+            A new year, a new beginning,
+            and a beautiful surprise awaits you.
+        </p>
+
+        <input
+            type="text"
+            id="visitorName"
+            placeholder="Enter Your Name"
+            maxlength="80"
+            autocomplete="given-name"
+        >
+
+        <button class="main-button" onclick="nextPage()">
+            Save Name & Continue →
+        </button>
+
+    </div>
+
+    <div class="signature">
+        Manmeet.K
+    </div>
+
+    <div class="footer">
+        CREATED WITH LOVE ♡
+    </div>
+
+</section>
+
+
+<!-- SECOND SCREEN -->
+
+<section class="screen hidden" id="celebration">
+
+    <p class="subtitle">
+        THE BEGINNING OF SOMETHING BEAUTIFUL
+    </p>
+
+    <h1>Happy New Year</h1>
+
+    <div class="year">2027</div>
+
+    <div class="gold-line"></div>
+
+    <div class="name" id="displayName"></div>
+
+    <div class="message">
+
+        May this New Year fill your life with
+        happiness, peace and endless success.
+
+        <br><br>
+
+        May your dreams turn into reality,
+        your worries fade away, and every day
+        bring a beautiful reason to smile.
+
+        <br><br>
+
+        Wishing you a wonderful and
+        unforgettable 2027! ❤️
+
+    </div>
+
+    <div class="gold-line"></div>
+
+    <div class="signature">
+
+        <small>WITH LOVE & BEST WISHES</small>
+
+        <br><br>
+
+        Manmeet.K
+
+    </div>
+
+    <br>
+
+    <button onclick="celebrateAgain()">
+        ✨ Celebrate Again
+    </button>
+
+    <button
+        class="secondary-button"
+        onclick="location.href=location.pathname"
+    >
+        Back to Home
+    </button>
+
+    <div class="footer">
+        © 2027 | DESIGNED BY MANMEET.K
+    </div>
+
+</section>
+
+
+<!-- ADMIN PANEL -->
+
+<section class="screen hidden" id="admin">
+
+    <h1>Admin Panel</h1>
+
+    <div class="gold-line"></div>
+
+    <div class="card" id="loginBox">
+
+        <h2>Administrator Login</h2>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Username"
+            autocomplete="username"
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password"
+            autocomplete="current-password"
+        >
+
+        <button class="main-button" onclick="adminLogin()">
+            Secure Login
+        </button>
+
+        <p id="error"></p>
+
+        <p>Local demo login only.</p>
+
+        <a href="index.html">
+            Back to Website
+        </a>
+
+    </div>
+
+
+    <!-- ADMIN DASHBOARD -->
+
+    <div class="card dashboard hidden" id="dashboard">
+
+        <h2>Visitor Dashboard</h2>
+
+        <h3>
+            Total Records:
+            <span id="total" style="color:gold">0</span>
+        </h3>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Name</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+
+                <tbody id="visitorTable"></tbody>
+
+            </table>
+
+        </div>
+
+        <br>
+
+        <button onclick="loadVisitors()">
+            Refresh
+        </button>
+
+        <button class="delete" onclick="deleteRecords()">
+            Delete All
+        </button>
+
+        <button onclick="location.href='?admin'">
+            Logout
+        </button>
+
+    </div>
+
+</section>
+
+
+<script>
+
+// VISITOR DATA
+
+function getVisitors() {
+
+    try {
+
+        const data = JSON.parse(
+            localStorage.getItem("newYearVisitors") || "[]"
+        );
+
+        return Array.isArray(data) ? data : [];
+
+    } catch {
+
+        return [];
+
+    }
+}
+
+
+// OPEN SECOND SCREEN
+
+function nextPage() {
+
+    const name = document
+        .getElementById("visitorName")
+        .value.trim();
+
+    if (!name) {
+
+        alert("Please enter your name!");
+
+        return;
+
+    }
+
+    const now = new Date();
+
+    const visitors = getVisitors();
+
+    visitors.push({
+
+        name: name,
+
+        date: now.toLocaleDateString("en-GB", {
+            timeZone: "Asia/Karachi"
+        }),
+
+        time: now.toLocaleTimeString("en-US", {
+            timeZone: "Asia/Karachi"
+        })
+
+    });
+
+    try {
+
+        localStorage.setItem(
+            "newYearVisitors",
+            JSON.stringify(visitors)
+        );
+
+    } catch {
+
+        alert("Name could not be saved.");
+
+    }
+
+    document.getElementById("displayName").textContent =
+        "Dear " + name + " ♡";
+
+    document.getElementById("welcome")
+        .classList.add("hidden");
+
+    document.getElementById("celebration")
+        .classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+
+    celebrateAgain();
+
+}
+
+
+// ADMIN ROUTE
+
+if (new URLSearchParams(location.search).has("admin")) {
+
+    document.getElementById("welcome")
+        .classList.add("hidden");
+
+    document.getElementById("admin")
+        .classList.remove("hidden");
+
+}
+
+
+// ADMIN LOGIN
+
+function adminLogin() {
+
+    const user = document.getElementById("username").value;
+
+    const pass = document.getElementById("password").value;
+
+    if (user === "Manmeet" && pass === "Manmeet@804") {
+
+        document.getElementById("loginBox")
+            .classList.add("hidden");
+
+        document.getElementById("dashboard")
+            .classList.remove("hidden");
+
+        loadVisitors();
+
+    } else {
+
+        document.getElementById("error").textContent =
+            "Incorrect Username or Password!";
+
+    }
+
+}
+
+
+// LOAD VISITORS
+
+function loadVisitors() {
+
+    const visitors = getVisitors();
+
+    document.getElementById("total").textContent =
+        visitors.length;
+
+    const table = document.getElementById("visitorTable");
+
+    table.replaceChildren();
+
+    visitors.slice().reverse().forEach((visitor, index) => {
+
+        const row = table.insertRow();
+
+        [
+            index + 1,
+            visitor.name,
+            visitor.date,
+            visitor.time
+        ].forEach(value => {
+
+            row.insertCell().textContent = value;
+
+        });
+
+    });
+
+}
+
+
+// DELETE RECORDS
+
+function deleteRecords() {
+
+    if (confirm("Delete all visitor records?")) {
+
+        localStorage.removeItem("newYearVisitors");
+
+        loadVisitors();
+
+    }
+
+}
+
+
+// ENTER KEY SUPPORT
+
+document.getElementById("visitorName")
+    .addEventListener("keydown", e => {
+
+        if (e.key === "Enter") nextPage();
+
+    });
+
+document.getElementById("password")
+    .addEventListener("keydown", e => {
+
+        if (e.key === "Enter") adminLogin();
+
+    });
+
+
+// PREMIUM FIREWORKS
+
+const canvas = document.getElementById("fireworks");
+
+const ctx = canvas.getContext("2d");
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+function resize() {
+
+    canvas.width = window.innerWidth;
+
+    canvas.height = window.innerHeight;
+
+}
+
+resize();
+
+window.addEventListener("resize", resize);
+
+let particles = [];
+
+let rockets = [];
+
+let lastLaunch = 0;
+
+const colors = [
+    "#FFD700",
+    "#FFE8A3",
+    "#FFFFFF",
+    "#80CFFF",
+    "#D4AF37"
+];
+
+
+// SMALL FIREWORK EXPLOSION
+
+function burst(x, y, color) {
+
+    for (let i = 0; i < 40; i++) {
+
+        const angle = Math.PI * 2 * i / 40;
+
+        const speed = 0.8 + Math.random() * 2.4;
+
+        particles.push({
+
+            x: x,
+
+            y: y,
+
+            oldX: x,
+
+            oldY: y,
+
+            vx: Math.cos(angle) * speed,
+
+            vy: Math.sin(angle) * speed,
+
+            life: 1,
+
+            size: Math.random() * 1.2 + 0.5,
+
+            color: color
+
+        });
+
+    }
+
+}
+
+
+// LAUNCH SINGLE FIREWORK
+
+function launch() {
+
+    if (reducedMotion) return;
+
+    if (!document.getElementById("admin")
+        .classList.contains("hidden")) return;
+
+    if (rockets.length > 0 || particles.length > 0) return;
+
+    const now = performance.now();
+
+    if (now - lastLaunch < 3000) return;
+
+    lastLaunch = now;
+
+    const side = Math.random() < 0.5 ? 0.14 : 0.86;
+
+    const color = colors[
+        Math.floor(Math.random() * colors.length)
+    ];
+
+    rockets.push({
+
+        x: canvas.width * side,
+
+        y: canvas.height,
+
+        target: canvas.height *
+            (0.12 + Math.random() * 0.3),
+
+        color: color
+
+    });
+
+}
+
+
+// CELEBRATE AGAIN
+
+function celebrateAgain() {
+
+    if (reducedMotion) return;
+
+    launch();
+
+}
+
+
+// SMOOTH ANIMATION
+
+function animate() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    rockets = rockets.filter(r => {
+
+        r.y -= 8;
+
+        ctx.globalAlpha = 0.75;
+
+        ctx.strokeStyle = r.color;
+
+        ctx.lineWidth = 1.5;
+
+        ctx.beginPath();
+
+        ctx.moveTo(r.x, r.y + 18);
+
+        ctx.lineTo(r.x, r.y);
+
+        ctx.stroke();
+
+        if (r.y <= r.target) {
+
+            burst(r.x, r.y, r.color);
+
+            return false;
+
+        }
+
+        return true;
+
+    });
+
+
+    particles = particles.filter(p => {
+
+        p.oldX = p.x;
+
+        p.oldY = p.y;
+
+        p.x += p.vx;
+
+        p.y += p.vy;
+
+        p.vx *= 0.985;
+
+        p.vy *= 0.985;
+
+        p.vy += 0.018;
+
+        p.life -= 0.012;
+
+        if (p.life <= 0) return false;
+
+        ctx.globalAlpha = p.life * 0.8;
+
+        ctx.strokeStyle = p.color;
+
+        ctx.fillStyle = p.color;
+
+        ctx.shadowColor = p.color;
+
+        ctx.shadowBlur = 5;
+
+        ctx.lineWidth = p.size;
+
+        ctx.beginPath();
+
+        ctx.moveTo(p.oldX, p.oldY);
+
+        ctx.lineTo(p.x, p.y);
+
+        ctx.stroke();
+
+        ctx.beginPath();
+
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+
+        ctx.fill();
+
+        return true;
+
+    });
+
+    ctx.globalAlpha = 1;
+
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(animate);
+
+}
+
+
+// START FIREWORKS
+
+if (!reducedMotion) {
+
+    setInterval(launch, 3000);
+
+    animate();
+
+}
+
+</script>
+
+</body>
+</html>
